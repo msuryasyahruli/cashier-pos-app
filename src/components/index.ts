@@ -10,3 +10,4 @@ export * from './Table';
 export * from './Pagination';
 export * from './Logo';
 export * from './ThemeToggle';
+export * from './ThemeAppearance';

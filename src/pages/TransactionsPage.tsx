@@ -305,7 +305,7 @@ export const TransactionsPage: React.FC = () => {
     return (
       <div className="flex-1 p-6 bg-canvas overflow-y-auto flex items-center justify-center">
         <Card className="max-w-md w-full text-center space-y-4 py-8">
-          <div className="w-14 h-14 bg-brand-tint text-brand-tintText rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+          <div className="w-14 h-14 bg-brand-tint text-brand-tintText rounded-sm flex items-center justify-center mx-auto shadow-inner">
             <Store size={28} />
           </div>
           <div>
@@ -362,7 +362,6 @@ export const TransactionsPage: React.FC = () => {
 
         <div className="flex flex-col sm:flex-row sm:items-end gap-2">
           <Input
-            label="Sales day"
             type="date"
             value={exportDate}
             onChange={(e) => setExportDate(e.target.value)}
@@ -453,7 +452,7 @@ export const TransactionsPage: React.FC = () => {
                 <button
                   key={status}
                   onClick={() => handleStatusChange(status)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
+                  className={`px-3 py-1.5 rounded-sm text-xs font-semibold transition-colors ${
                     statusFilter === status
                       ? "bg-brand text-ink-onPrimary shadow-xs"
                       : "bg-canvas text-ink-secondary hover:bg-surface-hover hover:text-ink-primary"

@@ -40,7 +40,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
     }
   >
     <div className="flex items-start gap-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-status-dangerBg text-status-dangerText">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-status-dangerBg text-status-dangerText">
         <AlertTriangle size={20} />
       </div>
       <p className="pt-1 text-sm leading-6 text-ink-secondary">{message}</p>

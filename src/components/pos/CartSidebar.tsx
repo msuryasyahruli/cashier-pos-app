@@ -63,10 +63,10 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({
           "sm:relative sm:w-72 lg:w-96 sm:border-l sm:shadow-none sm:translate-y-0 sm:z-auto sm:h-full",
 
           // ── Mobile layout: full-width bottom sheet, slide in/out ──
-          "fixed bottom-0 left-0 right-0 z-40 border-t rounded-t-2xl shadow-2xl",
+          "fixed bottom-0 left-0 right-0 z-40 border-t rounded-t-sm shadow-2xl",
           "transition-transform duration-300 ease-out",
           isMobileOpen ? "translate-y-0" : "translate-y-full",
-          "sm:!translate-y-0 sm:!rounded-none sm:!shadow-none",
+          "sm:!translate-y-0 sm:!rounded-sm sm:!shadow-none",
 
           // ── Mobile height: capped so content is never taller than 90vh ──
           "max-h-[90vh] sm:max-h-none",
@@ -89,7 +89,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({
             {items.length > 0 && (
               <button
                 onClick={onClearCart}
-                className="text-xs text-status-dangerText font-medium flex items-center gap-1 p-1 hover:bg-status-dangerBg rounded-lg transition-colors"
+                className="text-xs text-status-dangerText font-medium flex items-center gap-1 p-1 hover:bg-status-dangerBg rounded-sm transition-colors"
               >
                 <Trash2 size={13} />
                 Clear
@@ -98,7 +98,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({
             {/* Close button — only visible on mobile */}
             <button
               onClick={onMobileClose}
-              className="sm:hidden p-1.5 rounded-lg text-ink-secondary hover:bg-surface-hover hover:text-ink-primary transition-colors"
+              className="sm:hidden p-1.5 rounded-sm text-ink-secondary hover:bg-surface-hover hover:text-ink-primary transition-colors"
               aria-label="Close cart"
             >
               <X size={18} />
@@ -110,7 +110,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({
         <div className="flex-1 p-4 overflow-y-auto space-y-3 min-h-0">
           {items.length === 0 ? (
             <div className="h-48 sm:h-full flex flex-col items-center justify-center text-center p-6 text-ink-secondary">
-              <div className="w-16 h-16 rounded-2xl bg-canvas flex items-center justify-center mb-3 text-ink-secondary">
+              <div className="w-16 h-16 rounded-sm bg-canvas flex items-center justify-center mb-3 text-ink-secondary">
                 <ShoppingBag size={28} />
               </div>
               <p className="font-semibold text-ink-primary text-sm">
@@ -125,7 +125,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({
             items.map(({ product, quantity }) => (
               <div
                 key={product.id}
-                className="p-3 bg-surface-hover rounded-xl border border-divider flex items-center justify-between gap-3 shadow-xs"
+                className="p-3 bg-surface-hover rounded-sm border border-divider flex items-center justify-between gap-3 shadow-xs"
               >
                 <div className="flex-1 min-w-0">
                   <h4 className="font-semibold text-xs text-ink-primary truncate">
@@ -139,7 +139,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     onClick={() => onUpdateQuantity(product.id, quantity - 1)}
-                    className="p-1 rounded-lg bg-surface border border-divider text-ink-primary hover:bg-canvas transition-colors"
+                    className="p-1 rounded-sm bg-surface border border-divider text-ink-primary hover:bg-canvas transition-colors"
                   >
                     <Minus size={13} />
                   </button>
@@ -149,7 +149,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({
                   <button
                     onClick={() => onUpdateQuantity(product.id, quantity + 1)}
                     disabled={quantity >= product.stock}
-                    className="p-1 rounded-lg bg-surface border border-divider text-ink-primary hover:bg-canvas disabled:opacity-40 transition-colors"
+                    className="p-1 rounded-sm bg-surface border border-divider text-ink-primary hover:bg-canvas disabled:opacity-40 transition-colors"
                     title={
                       quantity >= product.stock
                         ? "Maximum stock reached"
@@ -176,7 +176,7 @@ export const CartSidebar: React.FC<CartSidebarProps> = ({
                 <button
                   key={percent}
                   onClick={() => onApplyDiscount(percent)}
-                  className={`flex-1 py-1 rounded-lg text-xs font-semibold border transition-all ${
+                  className={`flex-1 py-1 rounded-sm text-xs font-semibold border transition-all ${
                     discountPercent === percent
                       ? "bg-brand border-brand text-ink-onPrimary shadow-xs"
                       : "bg-surface border-divider text-ink-secondary hover:bg-canvas hover:text-ink-primary"

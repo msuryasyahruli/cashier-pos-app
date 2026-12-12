@@ -375,8 +375,8 @@ export const PosPage: React.FC = () => {
   if (!currentStore) {
     return (
       <div className="flex-1 flex items-center justify-center p-6 bg-canvas">
-        <div className="bg-surface p-8 rounded-2xl shadow-sm border border-divider max-w-md w-full text-center space-y-4">
-          <div className="w-14 h-14 bg-brand-tint text-brand-tintText rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+        <div className="bg-surface p-8 rounded-sm shadow-sm border border-divider max-w-md w-full text-center space-y-4">
+          <div className="w-14 h-14 bg-brand-tint text-brand-tintText rounded-sm flex items-center justify-center mx-auto shadow-inner">
             <Store size={28} />
           </div>
           <div>
@@ -407,9 +407,9 @@ export const PosPage: React.FC = () => {
   }
 
   return (
-    <div className="flex-1 flex flex-col sm:flex-row h-full overflow-hidden bg-canvas">
+    <div className="flex-1 min-h-0 flex flex-col sm:flex-row overflow-hidden bg-canvas">
       {/* Left Area: Catalog & Product Search */}
-      <div className="flex-1 flex flex-col p-4 sm:p-6 overflow-auto min-w-0 space-y-4">
+      <div className="flex-1 min-h-0 flex flex-col p-4 sm:p-6 overflow-auto min-w-0 space-y-4">
         {/* Top Controls: Search & Category Chips */}
         <div className="flex flex-row gap-3 items-center justify-between">
           {/* Search Box */}
@@ -441,13 +441,13 @@ export const PosPage: React.FC = () => {
         <div className="flex-1">
           {loading ? (
             <div className="h-64 flex flex-col items-center justify-center text-ink-secondary">
-              <div className="w-8 h-8 border-2 border-brand border-t-transparent rounded-full animate-spin mb-3"></div>
+              <div className="w-8 h-8 border-2 border-brand border-t-transparent rounded-sm animate-spin mb-3"></div>
               <p className="text-xs font-medium">
                 Loading products for {currentStore.name}...
               </p>
             </div>
           ) : products.length === 0 ? (
-            <div className="h-64 flex flex-col items-center justify-center text-ink-secondary text-center p-6 bg-surface rounded-2xl border border-dashed border-divider">
+            <div className="h-64 flex flex-col items-center justify-center text-ink-secondary text-center p-6 bg-surface rounded-sm border border-dashed border-divider">
               <Store size={32} className="text-ink-secondary mb-2" />
               <p className="font-semibold text-ink-primary">
                 No products found in {currentStore.name}
@@ -490,7 +490,7 @@ export const PosPage: React.FC = () => {
         onClick={() => setIsMobileCartOpen(true)}
         className={[
           "sm:hidden fixed bottom-5 right-5 z-20",
-          "flex items-center gap-2 px-4 py-3 rounded-2xl shadow-xl",
+          "flex items-center gap-2 px-4 py-3 rounded-sm shadow-xl",
           "bg-brand hover:bg-brand-hover text-ink-onPrimary font-semibold text-sm",
           "active:scale-95 transition-transform",
         ].join(" ")}
@@ -498,7 +498,7 @@ export const PosPage: React.FC = () => {
       >
         <ShoppingCart size={20} />
         {items.length > 0 && (
-          <span className="bg-surface text-brand text-xs font-bold px-2 py-0.5 rounded-full">
+          <span className="bg-surface text-brand text-xs font-bold px-2 py-0.5 rounded-sm">
             {summary.totalQuantity}
           </span>
         )}

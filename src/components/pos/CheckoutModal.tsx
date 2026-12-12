@@ -165,7 +165,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       {paymentSuccess && completedOrder ? (
         <div className="space-y-4 py-1">
           <div className="text-center pb-3 border-b border-divider">
-            <div className="w-14 h-14 rounded-full bg-status-successBg text-status-successText flex items-center justify-center mx-auto mb-2.5 animate-bounce">
+            <div className="w-14 h-14 rounded-sm bg-status-successBg text-status-successText flex items-center justify-center mx-auto mb-2.5 animate-bounce">
               <CheckCircle2 size={32} />
             </div>
             <h4 className="text-lg font-bold text-ink-primary">
@@ -177,7 +177,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </div>
 
           {/* Receipt Card */}
-          <div className="receipt-print-content bg-surface-hover rounded-xl p-4 border border-divider space-y-3 font-mono text-xs">
+          <div className="receipt-print-content bg-surface-hover rounded-sm p-4 border border-divider space-y-3 font-mono text-xs">
             <div className="text-center pb-2 border-b border-dashed border-divider">
               <h4 className="font-bold text-base text-ink-primary">
                 {storeName}
@@ -263,13 +263,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       ) : (
         <div className="space-y-4">
           {errorMessage && (
-            <div className="p-3 bg-status-dangerBg border border-status-dangerText/20 text-status-dangerText rounded-xl text-xs flex items-center gap-2">
+            <div className="p-3 bg-status-dangerBg border border-status-dangerText/20 text-status-dangerText rounded-sm text-xs flex items-center gap-2">
               <AlertCircle size={16} className="shrink-0 text-status-dangerText" />
               <span>{errorMessage}</span>
             </div>
           )}
 
-          <div className="p-4 bg-surface-hover rounded-xl border border-divider flex items-center justify-between">
+          <div className="p-4 bg-surface-hover rounded-sm border border-divider flex items-center justify-between">
             <div>
               <p className="text-xs text-ink-secondary font-medium">
                 Total Amount Due
@@ -291,7 +291,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={() => onSetPaymentMethod("card")}
-                className={`p-4 rounded-xl border flex flex-col items-center gap-2 transition-all ${
+                className={`p-4 rounded-sm border flex flex-col items-center gap-2 transition-all ${
                   paymentMethod === "card"
                     ? "border-brand bg-brand-tint text-brand-tintText shadow-sm"
                     : "border-divider hover:bg-surface-hover text-ink-primary"
@@ -305,7 +305,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={() => onSetPaymentMethod("qris")}
-                className={`p-4 rounded-xl border flex flex-col items-center gap-2 transition-all ${
+                className={`p-4 rounded-sm border flex flex-col items-center gap-2 transition-all ${
                   paymentMethod === "qris"
                     ? "border-brand bg-brand-tint text-brand-tintText shadow-sm"
                     : "border-divider hover:bg-surface-hover text-ink-primary"
@@ -317,7 +317,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={() => onSetPaymentMethod("cash")}
-                className={`p-4 rounded-xl border flex flex-col items-center gap-2 transition-all ${
+                className={`p-4 rounded-sm border flex flex-col items-center gap-2 transition-all ${
                   paymentMethod === "cash"
                     ? "border-brand bg-brand-tint text-brand-tintText shadow-sm"
                     : "border-divider hover:bg-surface-hover text-ink-primary"
@@ -331,7 +331,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
           {/* Cash Input if Cash Selected */}
           {paymentMethod === "cash" && (
-            <div className="p-3 bg-surface-hover rounded-xl border border-divider space-y-2.5">
+            <div className="p-3 bg-surface-hover rounded-sm border border-divider space-y-2.5">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-semibold text-ink-primary">
                   Cash Received ({currencyMeta.symbol})
@@ -366,7 +366,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         val.toFixed(currencyMeta.fractionDigits),
                       )
                     }
-                    className="px-2.5 py-1 text-xs font-medium rounded-lg bg-surface border border-divider hover:bg-canvas text-ink-primary transition-colors shrink-0"
+                    className="px-2.5 py-1 text-xs font-medium rounded-sm bg-surface border border-divider hover:bg-canvas text-ink-primary transition-colors shrink-0"
                   >
                     {formatDisplay(val)}
                   </button>

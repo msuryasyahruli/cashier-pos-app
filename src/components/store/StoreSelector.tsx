@@ -25,7 +25,7 @@ export const StoreSelector: React.FC = () => {
 
   if (loading && !currentStore) {
     return (
-      <div className="flex items-center gap-2 px-3 py-1.5 bg-canvas rounded-xl animate-pulse text-xs text-ink-secondary">
+      <div className="flex items-center gap-2 px-3 py-1.5 bg-canvas rounded-sm animate-pulse text-xs text-ink-secondary">
         <Store size={14} />
         <span>Loading store...</span>
       </div>
@@ -38,7 +38,7 @@ export const StoreSelector: React.FC = () => {
         <button
           type="button"
           onClick={() => setCreateModalOpen(true)}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-tint hover:bg-brand-ring/50 text-brand-tintText border border-brand-ring rounded-xl text-xs font-semibold transition-all shadow-xs"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-tint hover:bg-brand-ring/50 text-brand-tintText border border-brand-ring rounded-sm text-xs font-semibold transition-all shadow-xs"
         >
           <Plus size={14} />
           <span>Set Up Store</span>
@@ -56,7 +56,7 @@ export const StoreSelector: React.FC = () => {
       <button
         type="button"
         onClick={() => setDropdownOpen((prev) => !prev)}
-        className="flex items-center gap-2 px-2.5 py-1.5 bg-surface-hover hover:bg-canvas border border-divider rounded-xl text-xs font-medium text-ink-primary transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-ring"
+        className="flex items-center gap-2 px-2.5 py-1.5 bg-surface-hover hover:bg-canvas border border-divider rounded-sm text-xs font-medium text-ink-primary transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-ring"
         title="Switch or manage active store"
       >
         <div className="flex items-center gap-1.5">
@@ -84,7 +84,7 @@ export const StoreSelector: React.FC = () => {
 
       {/* Floating Store Dropdown */}
       {dropdownOpen && (
-        <div className="absolute left-0 mt-1.5 w-64 bg-surface border border-divider rounded-xl shadow-xl z-50 py-1.5 animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute left-0 mt-1.5 w-64 bg-surface border border-divider rounded-sm shadow-xl z-50 py-1.5 animate-in fade-in zoom-in-95 duration-150">
           <div className="px-3 py-1.5 border-b border-divider">
             <p className="text-[10px] font-bold uppercase tracking-wider text-ink-secondary">
               Active Store
@@ -141,7 +141,7 @@ export const StoreSelector: React.FC = () => {
                 setDropdownOpen(false);
                 setCreateModalOpen(true);
               }}
-              className="w-full flex items-center gap-2 px-2.5 py-1.5 text-xs text-brand hover:bg-brand-tint rounded-lg font-medium transition-colors"
+              className="w-full flex items-center gap-2 px-2.5 py-1.5 text-xs text-brand hover:bg-brand-tint rounded-sm font-medium transition-colors"
             >
               <Plus size={14} />
               <span>Create New Store</span>

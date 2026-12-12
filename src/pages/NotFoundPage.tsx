@@ -6,7 +6,7 @@ import { Home } from 'lucide-react';
 export const NotFoundPage: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col items-center justify-center p-6 text-center bg-canvas">
-      <div className="w-16 h-16 rounded-2xl bg-brand-tint text-brand-tintText flex items-center justify-center mb-4">
+      <div className="w-16 h-16 rounded-sm bg-brand-tint text-brand-tintText flex items-center justify-center mb-4">
         <span className="text-2xl font-bold">404</span>
       </div>
       <h2 className="text-xl font-bold text-ink-primary">Page Not Found</h2>

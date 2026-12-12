@@ -85,7 +85,7 @@ export const InventoryFormModal: React.FC<InventoryFormModalProps> = ({
             Category
           </label>
           <select
-            className="w-full border border-divider bg-surface rounded-xl px-3 py-2 text-xs text-ink-primary outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
+            className="w-full border border-divider bg-surface rounded-sm px-3 py-2 text-xs text-ink-primary outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
             value={formData.category}
             onChange={(e) => onChangeField("category", e.target.value)}
           >

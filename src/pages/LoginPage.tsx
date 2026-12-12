@@ -21,7 +21,7 @@ export const LoginPage = () => {
 
   return (
     <section className="min-h-screen flex items-center justify-center bg-canvas px-4 transition-colors">
-      <div className="p-8 bg-surface rounded-2xl shadow-xl max-w-md w-full border border-divider">
+      <div className="p-8 bg-surface rounded-sm shadow-xl max-w-md w-full border border-divider">
         <div className="flex flex-col items-center mb-6">
           <Logo size="lg" orientation="vertical" />
           <p className="text-xs text-ink-secondary mt-2">

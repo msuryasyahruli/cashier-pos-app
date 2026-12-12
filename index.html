@@ -14,6 +14,33 @@
             : "light";
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
+
+        try {
+          const palette = localStorage.getItem("cashier_palette");
+          const raw = localStorage.getItem("cashier_brand");
+          if (palette && palette !== "green" && raw) {
+            const vars = JSON.parse(raw);
+            const set = vars[theme];
+            const keys = [
+              "--brand-primary",
+              "--brand-hover",
+              "--brand-tint",
+              "--brand-tint-text",
+              "--brand-ring",
+              "--text-on-primary",
+            ];
+            if (set && typeof set === "object") {
+              for (const key of keys) {
+                if (typeof set[key] === "string") {
+                  document.documentElement.style.setProperty(key, set[key]);
+                }
+              }
+              document.documentElement.setAttribute("data-palette", palette);
+            }
+          }
+        } catch (_) {
+          /* keep the stylesheet accent */
+        }
       })();
     </script>
     <title>Notebill - Point of Sale (POS)</title>

@@ -344,7 +344,7 @@ export const InventoryPage: React.FC = () => {
     return (
       <div className="flex-1 p-6 bg-canvas overflow-y-auto flex items-center justify-center">
         <Card className="max-w-md w-full text-center space-y-4 py-8">
-          <div className="w-14 h-14 bg-brand-tint text-brand-tintText rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+          <div className="w-14 h-14 bg-brand-tint text-brand-tintText rounded-sm flex items-center justify-center mx-auto shadow-inner">
             <Store size={28} />
           </div>
           <div>
@@ -412,7 +412,7 @@ export const InventoryPage: React.FC = () => {
       {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-brand-tint text-brand-tintText flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-sm bg-brand-tint text-brand-tintText flex items-center justify-center shrink-0">
             <Package size={22} />
           </div>
           <div>
@@ -426,7 +426,7 @@ export const InventoryPage: React.FC = () => {
         </Card>
 
         <Card className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-status-warningBg text-status-warningText flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-sm bg-status-warningBg text-status-warningText flex items-center justify-center shrink-0">
             <AlertTriangle size={22} />
           </div>
           <div>
@@ -440,7 +440,7 @@ export const InventoryPage: React.FC = () => {
         </Card>
 
         <Card className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-status-successBg text-status-successText flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-sm bg-status-successBg text-status-successText flex items-center justify-center shrink-0">
             <Package size={22} />
           </div>
           <div>

@@ -91,7 +91,7 @@ export default function Dropdown({
         <div
           role="menu"
           className={[
-            "absolute z-50 mt-1 min-w-32 rounded-lg bg-surface shadow-lg border border-divider py-1 animate-fade-in",
+            "absolute z-50 mt-1 min-w-32 rounded-sm bg-surface shadow-lg border border-divider py-1 animate-fade-in",
             align === "right" ? "right-0" : "left-0",
           ].join(" ")}
         >

@@ -29,8 +29,8 @@
     --status-warning-text: 180 83 9;   /* #B45309 */
     --status-danger-bg: 254 226 226;   /* #FEE2E2 */
     --status-danger-text: 185 28 28;   /* #B91C1C */
-    --status-info-bg: 237 233 254;     /* #EDE9FE */
-    --status-info-text: 109 40 217;    /* #6D28D9 */
+    --status-info-bg: 219 234 254;     /* #DBEAFE */
+    --status-info-text: 29 78 216;     /* #1D4ED8 */
   }
 
   .dark {
@@ -59,8 +59,8 @@
     --status-warning-text: 253 230 138;/* #FDE68A */
     --status-danger-bg: 127 29 29;     /* #7F1D1D */
     --status-danger-text: 252 165 165; /* #FCA5A5 */
-    --status-info-bg: 76 29 149;       /* #4C1D95 */
-    --status-info-text: 221 214 254;   /* #DDD6FE */
+    --status-info-bg: 30 58 138;       /* #1E3A8A */
+    --status-info-text: 191 219 254;   /* #BFDBFE */
   }
 
   body {

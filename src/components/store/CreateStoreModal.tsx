@@ -82,7 +82,7 @@ export const CreateStoreModal: React.FC<CreateStoreModalProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Set Up Your Store">
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="flex items-center gap-3 p-3 bg-status-infoBg border border-status-infoText/20 rounded-xl text-xs text-status-infoText">
+        <div className="flex items-center gap-3 p-3 bg-status-infoBg border border-status-infoText/20 rounded-sm text-xs text-status-infoText">
           <Store size={20} className="shrink-0 text-status-infoText" />
           <span>
             Create a store to manage products, track inventory, and take orders
@@ -91,7 +91,7 @@ export const CreateStoreModal: React.FC<CreateStoreModalProps> = ({
         </div>
 
         {localError && (
-          <div className="flex items-center gap-2 p-3 bg-status-dangerBg border border-status-dangerText/20 rounded-xl text-xs text-status-dangerText">
+          <div className="flex items-center gap-2 p-3 bg-status-dangerBg border border-status-dangerText/20 rounded-sm text-xs text-status-dangerText">
             <AlertCircle size={16} className="shrink-0" />
             <span>{localError}</span>
           </div>
@@ -136,7 +136,7 @@ export const CreateStoreModal: React.FC<CreateStoreModalProps> = ({
                 onChange={(e) =>
                   handleCurrencyChange(e.target.value as CurrencyCode)
                 }
-                className="w-full rounded-xl border border-divider bg-surface px-3.5 py-2 text-sm text-ink-primary outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand-ring"
+                className="w-full rounded-sm border border-divider bg-surface px-3.5 py-2 text-sm text-ink-primary outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand-ring"
               >
                 {SUPPORTED_CURRENCIES.map((c) => (
                   <option key={c.code} value={c.code}>

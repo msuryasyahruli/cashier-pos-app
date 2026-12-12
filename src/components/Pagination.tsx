@@ -122,7 +122,7 @@ export const Pagination: React.FC<PaginationProps> = ({
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
               disabled={disabled}
-              className="bg-surface border border-divider rounded-lg px-2 py-1 text-xs text-ink-primary focus:outline-hidden focus:ring-2 focus:ring-brand-ring focus:border-brand disabled:opacity-50 transition-colors"
+              className="bg-surface border border-divider rounded-sm px-2 py-1 text-xs text-ink-primary focus:outline-hidden focus:ring-2 focus:ring-brand-ring focus:border-brand disabled:opacity-50 transition-colors"
             >
               {pageSizeOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -139,7 +139,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         <button
           onClick={() => onPageChange(1)}
           disabled={disabled || currentPage <= 1}
-          className="p-1.5 rounded-lg border border-divider bg-surface text-ink-secondary hover:bg-surface-hover hover:text-ink-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="p-1.5 rounded-sm border border-divider bg-surface text-ink-secondary hover:bg-surface-hover hover:text-ink-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           title="First page"
         >
           <ChevronsLeft size={14} />
@@ -147,7 +147,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={disabled || currentPage <= 1}
-          className="p-1.5 rounded-lg border border-divider bg-surface text-ink-secondary hover:bg-surface-hover hover:text-ink-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="p-1.5 rounded-sm border border-divider bg-surface text-ink-secondary hover:bg-surface-hover hover:text-ink-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           title="Previous page"
         >
           <ChevronLeft size={14} />
@@ -167,7 +167,7 @@ export const Pagination: React.FC<PaginationProps> = ({
                 key={p}
                 onClick={() => onPageChange(p)}
                 disabled={disabled}
-                className={`min-w-7 h-7 px-2 rounded-lg font-medium transition-colors text-xs ${
+                className={`min-w-7 h-7 px-2 rounded-sm font-medium transition-colors text-xs ${
                   currentPage === p
                     ? "bg-brand text-ink-onPrimary shadow-xs font-semibold"
                     : "bg-surface border border-divider text-ink-primary hover:bg-surface-hover"
@@ -182,7 +182,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={disabled || currentPage >= totalPages}
-          className="p-1.5 rounded-lg border border-divider bg-surface text-ink-secondary hover:bg-surface-hover hover:text-ink-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="p-1.5 rounded-sm border border-divider bg-surface text-ink-secondary hover:bg-surface-hover hover:text-ink-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           title="Next page"
         >
           <ChevronRight size={14} />
@@ -190,7 +190,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         <button
           onClick={() => onPageChange(totalPages)}
           disabled={disabled || currentPage >= totalPages}
-          className="p-1.5 rounded-lg border border-divider bg-surface text-ink-secondary hover:bg-surface-hover hover:text-ink-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="p-1.5 rounded-sm border border-divider bg-surface text-ink-secondary hover:bg-surface-hover hover:text-ink-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           title="Last page"
         >
           <ChevronsRight size={14} />

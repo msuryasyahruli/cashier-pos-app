@@ -39,12 +39,12 @@ export const ProfilePage: React.FC = () => {
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 rounded-xl border border-status-dangerText/20 bg-status-dangerBg px-4 py-3 text-sm text-status-dangerText">
+          <div className="flex items-center gap-2 rounded-sm border border-status-dangerText/20 bg-status-dangerBg px-4 py-3 text-sm text-status-dangerText">
             <AlertCircle size={16} /> {error}
           </div>
         )}
         {success && (
-          <div className="flex items-center gap-2 rounded-xl border border-status-successText/20 bg-status-successBg px-4 py-3 text-sm text-status-successText">
+          <div className="flex items-center gap-2 rounded-sm border border-status-successText/20 bg-status-successBg px-4 py-3 text-sm text-status-successText">
             <CheckCircle2 size={16} /> {success}
           </div>
         )}
@@ -77,7 +77,7 @@ export const ProfilePage: React.FC = () => {
                   </span>
                   <div className="flex items-center gap-2 px-3.5 py-2.5 text-sm text-ink-primary">
                     <span
-                      className={`h-2 w-2 rounded-full ${userSettings.is_active ? "bg-brand" : "bg-ink-secondary"}`}
+                      className={`h-2 w-2 rounded-sm ${userSettings.is_active ? "bg-brand" : "bg-ink-secondary"}`}
                     />
                     {userSettings.is_active ? "Active" : "Inactive"}
                   </div>

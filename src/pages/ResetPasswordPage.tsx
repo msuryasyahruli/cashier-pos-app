@@ -129,7 +129,7 @@ export const ResetPasswordPage = () => {
 
   return (
     <section className="min-h-screen flex items-center justify-center bg-canvas px-4 transition-colors">
-      <div className="p-8 bg-surface rounded-2xl shadow-xl max-w-md w-full border border-divider">
+      <div className="p-8 bg-surface rounded-sm shadow-xl max-w-md w-full border border-divider">
         <div className="flex flex-col items-center mb-6">
           <Logo size="lg" orientation="vertical" />
           <p className="text-xs text-ink-secondary mt-2">
@@ -142,7 +142,7 @@ export const ResetPasswordPage = () => {
         {isRecoveryMode ? (
           <form onSubmit={handleUpdatePassword} className="flex flex-col gap-5">
             {errorMsg && (
-              <div className="flex items-start gap-2.5 p-3 bg-status-dangerBg border border-status-dangerText/20 rounded-xl text-sm text-status-dangerText">
+              <div className="flex items-start gap-2.5 p-3 bg-status-dangerBg border border-status-dangerText/20 rounded-sm text-sm text-status-dangerText">
                 <AlertCircle
                   size={16}
                   className="mt-0.5 shrink-0 text-status-dangerText"
@@ -152,7 +152,7 @@ export const ResetPasswordPage = () => {
             )}
 
             {successMsg && (
-              <div className="flex items-start gap-2.5 p-3 bg-status-successBg border border-status-successText/20 rounded-xl text-sm text-status-successText">
+              <div className="flex items-start gap-2.5 p-3 bg-status-successBg border border-status-successText/20 rounded-sm text-sm text-status-successText">
                 <CheckCircle2
                   size={16}
                   className="mt-0.5 shrink-0 text-status-successText"
@@ -168,7 +168,7 @@ export const ResetPasswordPage = () => {
               >
                 New Password
               </label>
-              <div className="flex items-center gap-2.5 border border-divider rounded-xl px-3.5 py-2.5 bg-surface focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring transition-all">
+              <div className="flex items-center gap-2.5 border border-divider rounded-sm px-3.5 py-2.5 bg-surface focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring transition-all">
                 <Lock size={16} className="text-ink-secondary shrink-0" />
                 <input
                   id="new-password"
@@ -198,7 +198,7 @@ export const ResetPasswordPage = () => {
               >
                 Confirm Password
               </label>
-              <div className="flex items-center gap-2.5 border border-divider rounded-xl px-3.5 py-2.5 bg-surface focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring transition-all">
+              <div className="flex items-center gap-2.5 border border-divider rounded-sm px-3.5 py-2.5 bg-surface focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring transition-all">
                 <Lock size={16} className="text-ink-secondary shrink-0" />
                 <input
                   id="confirm-password"
@@ -216,7 +216,7 @@ export const ResetPasswordPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center justify-center gap-2 px-4 py-3 bg-brand text-ink-onPrimary rounded-xl font-semibold text-sm hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand-ring disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-brand/25 transition-all duration-200 active:scale-[0.98]"
+              className="flex items-center justify-center gap-2 px-4 py-3 bg-brand text-ink-onPrimary rounded-sm font-semibold text-sm hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand-ring disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-brand/25 transition-all duration-200 active:scale-[0.98]"
             >
               {loading ? (
                 <>
@@ -231,7 +231,7 @@ export const ResetPasswordPage = () => {
         ) : (
           <form onSubmit={handleRequestReset} className="flex flex-col gap-5">
             {errorMsg && (
-              <div className="flex items-start gap-2.5 p-3 bg-status-dangerBg border border-status-dangerText/20 rounded-xl text-sm text-status-dangerText">
+              <div className="flex items-start gap-2.5 p-3 bg-status-dangerBg border border-status-dangerText/20 rounded-sm text-sm text-status-dangerText">
                 <AlertCircle
                   size={16}
                   className="mt-0.5 shrink-0 text-status-dangerText"
@@ -241,7 +241,7 @@ export const ResetPasswordPage = () => {
             )}
 
             {successMsg && (
-              <div className="flex items-start gap-2.5 p-3 bg-status-successBg border border-status-successText/20 rounded-xl text-sm text-status-successText">
+              <div className="flex items-start gap-2.5 p-3 bg-status-successBg border border-status-successText/20 rounded-sm text-sm text-status-successText">
                 <CheckCircle2
                   size={16}
                   className="mt-0.5 shrink-0 text-status-successText"
@@ -257,7 +257,7 @@ export const ResetPasswordPage = () => {
               >
                 Email
               </label>
-              <div className="flex items-center gap-2.5 border border-divider rounded-xl px-3.5 py-2.5 bg-surface focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring transition-all">
+              <div className="flex items-center gap-2.5 border border-divider rounded-sm px-3.5 py-2.5 bg-surface focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring transition-all">
                 <Mail size={16} className="text-ink-secondary shrink-0" />
                 <input
                   id="reset-email"
@@ -275,7 +275,7 @@ export const ResetPasswordPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center justify-center gap-2 px-4 py-3 bg-brand text-ink-onPrimary rounded-xl font-semibold text-sm hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand-ring disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-brand/25 transition-all duration-200 active:scale-[0.98]"
+              className="flex items-center justify-center gap-2 px-4 py-3 bg-brand text-ink-onPrimary rounded-sm font-semibold text-sm hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand-ring disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-brand/25 transition-all duration-200 active:scale-[0.98]"
             >
               {loading ? (
                 <>

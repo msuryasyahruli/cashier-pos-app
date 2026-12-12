@@ -137,7 +137,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
               </div>
             ) : (
               <>
-                <div className="receipt-print-content p-4 bg-surface-hover rounded-xl border border-divider space-y-3 font-mono text-xs">
+                <div className="receipt-print-content p-4 bg-surface-hover rounded-sm border border-divider space-y-3 font-mono text-xs">
                   <div className="text-center pb-2 border-b border-dashed border-divider">
                     <h4 className="font-bold text-base text-ink-primary">
                       {storeName}
@@ -198,7 +198,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                         {selectedTx.items_count} items total
                       </span>
                     </div>
-                    <div className="space-y-1.5 font-mono text-xs bg-surface p-2.5 rounded-lg border border-divider">
+                    <div className="space-y-1.5 font-mono text-xs bg-surface p-2.5 rounded-sm border border-divider">
                       {txDetail.items.map((item, idx) => (
                         <div
                           key={idx}
@@ -280,7 +280,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                 </div>
 
                 <div
-                  className={`flex items-center gap-2 p-3 rounded-xl border text-xs ${
+                  className={`flex items-center gap-2 p-3 rounded-sm border text-xs ${
                     selectedTx.status === "Completed"
                       ? "bg-status-successBg border-status-successText/20 text-status-successText"
                       : selectedTx.status === "Refunded"

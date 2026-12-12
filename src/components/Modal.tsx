@@ -34,12 +34,12 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 !m-0 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-lg bg-surface rounded-2xl shadow-2xl border border-divider overflow-hidden transform transition-all scale-100">
+      <div className="w-full max-w-lg bg-surface rounded-sm shadow-2xl border border-divider overflow-hidden transform transition-all scale-100">
         <div className="flex items-center justify-between px-6 py-4 border-b border-divider">
           <h3 className="text-lg font-semibold text-ink-primary">{title}</h3>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-ink-secondary hover:text-ink-primary hover:bg-surface-hover transition-colors"
+            className="p-1.5 rounded-sm text-ink-secondary hover:text-ink-primary hover:bg-surface-hover transition-colors"
           >
             <X size={18} />
           </button>

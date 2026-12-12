@@ -55,7 +55,7 @@ export const LoginForm = () => {
     <form onSubmit={handleLogin} className="flex flex-col gap-5">
       {/* Error banner */}
       {errorMsg && (
-        <div className="flex items-start gap-2.5 p-3 bg-status-dangerBg border border-status-dangerText/20 rounded-xl text-sm text-status-dangerText animate-in fade-in slide-in-from-top-1 duration-200">
+        <div className="flex items-start gap-2.5 p-3 bg-status-dangerBg border border-status-dangerText/20 rounded-sm text-sm text-status-dangerText animate-in fade-in slide-in-from-top-1 duration-200">
           <AlertCircle
             size={16}
             className="mt-0.5 shrink-0 text-status-dangerText"
@@ -72,7 +72,7 @@ export const LoginForm = () => {
         >
           Email
         </label>
-        <div className="flex items-center gap-2.5 border border-divider rounded-xl px-3.5 py-2.5 bg-surface focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring transition-all">
+        <div className="flex items-center gap-2.5 border border-divider rounded-sm px-3.5 py-2.5 bg-surface focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring transition-all">
           <Mail size={16} className="text-ink-secondary shrink-0" />
           <input
             id="login-email"
@@ -95,7 +95,7 @@ export const LoginForm = () => {
         >
           Password
         </label>
-        <div className="flex items-center gap-2.5 border border-divider rounded-xl px-3.5 py-2.5 bg-surface focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring transition-all">
+        <div className="flex items-center gap-2.5 border border-divider rounded-sm px-3.5 py-2.5 bg-surface focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-ring transition-all">
           <Lock size={16} className="text-ink-secondary shrink-0" />
           <input
             id="login-password"
@@ -133,7 +133,7 @@ export const LoginForm = () => {
       <button
         type="submit"
         disabled={loading}
-        className="flex items-center justify-center gap-2 px-4 py-3 bg-brand text-ink-onPrimary rounded-xl font-semibold text-sm hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand-ring disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-brand/25 transition-all duration-200 active:scale-[0.98]"
+        className="flex items-center justify-center gap-2 px-4 py-3 bg-brand text-ink-onPrimary rounded-sm font-semibold text-sm hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand-ring disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-brand/25 transition-all duration-200 active:scale-[0.98]"
       >
         {loading ? (
           <>

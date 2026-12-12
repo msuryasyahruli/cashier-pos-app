@@ -35,7 +35,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       }`}
     >
       {inCartQuantity > 0 && (
-        <div className="absolute top-2.5 right-2.5 bg-brand text-ink-onPrimary text-[11px] font-bold px-2 py-0.5 rounded-full z-10 flex items-center gap-1 shadow-sm">
+        <div className="absolute top-2.5 right-2.5 bg-brand text-ink-onPrimary text-[11px] font-bold px-2 py-0.5 rounded-sm z-10 flex items-center gap-1 shadow-sm">
           <Check size={12} /> {inCartQuantity}
         </div>
       )}
@@ -79,7 +79,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <button
           type="button"
           disabled={isOutOfStock || inCartQuantity >= product.stock}
-          className="shrink-0 p-1.5 rounded-lg bg-brand-tint text-brand-tintText hover:bg-brand hover:text-ink-onPrimary disabled:opacity-40 disabled:hover:bg-brand-tint disabled:hover:text-brand-tintText transition-colors"
+          className="shrink-0 p-1.5 rounded-sm bg-brand-tint text-brand-tintText hover:bg-brand hover:text-ink-onPrimary disabled:opacity-40 disabled:hover:bg-brand-tint disabled:hover:text-brand-tintText transition-colors"
           title={isOutOfStock ? "Out of stock" : "Add to order"}
         >
           <Plus size={16} />

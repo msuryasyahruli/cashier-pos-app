@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Card, Button, Input, ConfirmationModal } from "../components";
+import { Card, Button, Input, ConfirmationModal, ThemeControls } from "../components";
 import {
   Save,
   Loader2,
@@ -11,6 +11,7 @@ import {
   Pencil,
   Trash2,
   Coins,
+  Palette,
 } from "lucide-react";
 import { useStoreSettings } from "../hooks";
 import { CreateStoreModal } from "../components/store/CreateStoreModal";
@@ -305,24 +306,46 @@ export const SettingsPage: React.FC = () => {
           Store Settings
         </h1>
         <p className="text-xs text-ink-secondary mt-1">
-          Manage store details, categories, currency conversion, and cashier
-          terminal preferences.
+          Manage store details, categories, currency conversion, the accent
+          color, and cashier terminal preferences.
         </p>
       </div>
 
       {/* Store status messages */}
       {error && (
-        <div className="flex items-center gap-2 rounded-xl border border-status-dangerText/20 bg-status-dangerBg px-4 py-3 text-sm text-status-dangerText">
+        <div className="flex items-center gap-2 rounded-sm border border-status-dangerText/20 bg-status-dangerBg px-4 py-3 text-sm text-status-dangerText">
           <AlertCircle size={16} className="shrink-0" />
           <span>{error}</span>
         </div>
       )}
       {success && (
-        <div className="flex items-center gap-2 rounded-xl border border-status-successText/20 bg-status-successBg px-4 py-3 text-sm text-status-successText">
+        <div className="flex items-center gap-2 rounded-sm border border-status-successText/20 bg-status-successBg px-4 py-3 text-sm text-status-successText">
           <CheckCircle2 size={16} className="shrink-0" />
           <span>{success}</span>
         </div>
       )}
+
+      <Card className="space-y-4">
+        <div className="flex items-center justify-between border-b border-divider pb-2">
+          <h2 className="text-sm font-bold text-ink-primary flex items-center gap-2">
+            <Palette size={14} className="text-brand" />
+            Accent color
+          </h2>
+        </div>
+        <ThemeControls />
+        <div className="flex flex-wrap items-center gap-3 rounded-sm border border-divider bg-canvas px-3 py-3">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-ink-secondary">
+            Preview
+          </span>
+          <Button size="sm" type="button">Charge</Button>
+          <span className="rounded-sm bg-brand-tint px-2.5 py-1 text-xs font-semibold text-brand-tintText">
+            Open tab
+          </span>
+          <span className="text-xs text-ink-secondary">
+            Saved on this browser.
+          </span>
+        </div>
+      </Card>
 
       {/* Store Information Section */}
       {store ? (
@@ -353,7 +376,7 @@ export const SettingsPage: React.FC = () => {
                   return (
                     <div
                       key={`${category.store_id || "legacy"}-${category.id}`}
-                      className="flex items-center justify-between rounded-xl border border-divider px-3 py-2"
+                      className="flex items-center justify-between rounded-sm border border-divider px-3 py-2"
                     >
                       <div>
                         <p className="text-sm font-medium text-ink-primary">
@@ -403,7 +426,7 @@ export const SettingsPage: React.FC = () => {
                   <select
                     value={store.id}
                     onChange={(e) => selectStore(e.target.value)}
-                    className="text-xs bg-surface border border-divider rounded-lg px-2.5 py-1 text-ink-primary outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
+                    className="text-xs bg-surface border border-divider rounded-sm px-2.5 py-1 text-ink-primary outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
                   >
                     {stores.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -478,7 +501,7 @@ export const SettingsPage: React.FC = () => {
                   onChange={(e) =>
                     handleCurrencyChange(e.target.value as CurrencyCode)
                   }
-                  className="w-full rounded-xl border border-divider bg-surface px-3.5 py-2 text-sm text-ink-primary outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand-ring"
+                  className="w-full rounded-sm border border-divider bg-surface px-3.5 py-2 text-sm text-ink-primary outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand-ring"
                 >
                   {SUPPORTED_CURRENCIES.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -525,7 +548,7 @@ export const SettingsPage: React.FC = () => {
                       autoOpenCashDrawer: e.target.checked,
                     }))
                   }
-                  className="rounded accent-brand text-brand focus:ring-brand-ring"
+                  className="rounded-sm accent-brand text-brand focus:ring-brand-ring"
                 />
                 <span>
                   Automatically trigger cash drawer open on cash checkout
@@ -541,7 +564,7 @@ export const SettingsPage: React.FC = () => {
                       autoPrintCardReceipt: e.target.checked,
                     }))
                   }
-                  className="rounded accent-brand text-brand focus:ring-brand-ring"
+                  className="rounded-sm accent-brand text-brand focus:ring-brand-ring"
                 />
                 <span>
                   Auto-print paper receipt upon successful card transaction
@@ -557,7 +580,7 @@ export const SettingsPage: React.FC = () => {
                       barcodeScanSound: e.target.checked,
                     }))
                   }
-                  className="rounded accent-brand text-brand focus:ring-brand-ring"
+                  className="rounded-sm accent-brand text-brand focus:ring-brand-ring"
                 />
                 <span>Enable sound feedback on barcode scan</span>
               </label>
@@ -583,7 +606,7 @@ export const SettingsPage: React.FC = () => {
       ) : (
         <Card className="space-y-5">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-tint text-brand-tintText flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-sm bg-brand-tint text-brand-tintText flex items-center justify-center shrink-0">
               <Store size={22} />
             </div>
             <div>
@@ -638,7 +661,7 @@ export const SettingsPage: React.FC = () => {
                   onChange={(e) =>
                     handleNewCurrencyChange(e.target.value as CurrencyCode)
                   }
-                  className="w-full rounded-xl border border-divider bg-surface px-3.5 py-2 text-sm text-ink-primary outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand-ring"
+                  className="w-full rounded-sm border border-divider bg-surface px-3.5 py-2 text-sm text-ink-primary outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand-ring"
                 >
                   {SUPPORTED_CURRENCIES.map((c) => (
                     <option key={c.code} value={c.code}>
