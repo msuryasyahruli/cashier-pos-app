@@ -5,6 +5,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from "lucide-react";
+import { Select } from "./Select";
 
 export interface PaginationProps {
   currentPage: number;
@@ -118,18 +119,16 @@ export const Pagination: React.FC<PaginationProps> = ({
         {onPageSizeChange && pageSize && (
           <div className="flex items-center gap-1.5 ml-2">
             <span className="text-ink-secondary">Rows:</span>
-            <select
-              value={pageSize}
-              onChange={(e) => onPageSizeChange(Number(e.target.value))}
+            <Select
+              value={String(pageSize)}
+              onChange={(next) => onPageSizeChange(Number(next))}
+              options={pageSizeOptions.map((opt) => ({
+                value: String(opt),
+                label: String(opt),
+              }))}
               disabled={disabled}
-              className="bg-surface border border-divider rounded-sm px-2 py-1 text-xs text-ink-primary focus:outline-hidden focus:ring-2 focus:ring-brand-ring focus:border-brand disabled:opacity-50 transition-colors"
-            >
-              {pageSizeOptions.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
+              className="w-20"
+            />
           </div>
         )}
       </div>

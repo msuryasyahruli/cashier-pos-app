@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Modal } from "../Modal";
 import { Button } from "../Button";
 import { Input } from "../Input";
+import { Select } from "../Select";
 import { Store, Loader2, AlertCircle } from "lucide-react";
 import { useStore } from "../../context/StoreContext";
 import {
@@ -130,20 +131,17 @@ export const CreateStoreModal: React.FC<CreateStoreModalProps> = ({
               >
                 Currency
               </label>
-              <select
+              <Select
                 id="modal-store-currency"
                 value={currency}
-                onChange={(e) =>
-                  handleCurrencyChange(e.target.value as CurrencyCode)
+                onChange={(value) =>
+                  handleCurrencyChange(value as CurrencyCode)
                 }
-                className="w-full rounded-sm border border-divider bg-surface px-3.5 py-2 text-sm text-ink-primary outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand-ring"
-              >
-                {SUPPORTED_CURRENCIES.map((c) => (
-                  <option key={c.code} value={c.code}>
-                    {c.code} ({c.symbol})
-                  </option>
-                ))}
-              </select>
+                options={SUPPORTED_CURRENCIES.map((c) => ({
+                  value: c.code,
+                  label: `${c.code} (${c.symbol})`,
+                }))}
+              />
             </div>
 
             <Input

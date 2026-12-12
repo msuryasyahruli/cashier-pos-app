@@ -1,5 +1,5 @@
 import React from "react";
-import { Modal, Button, Input } from "../";
+import { Modal, Button, Input, Select } from "../";
 import { type InventoryFormState } from "./inventoryTypes";
 import { useCurrency } from "../../hooks/useCurrency";
 
@@ -84,18 +84,18 @@ export const InventoryFormModal: React.FC<InventoryFormModalProps> = ({
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
             Category
           </label>
-          <select
-            className="w-full border border-divider bg-surface rounded-sm px-3 py-2 text-xs text-ink-primary outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
+          <Select
             value={formData.category}
-            onChange={(e) => onChangeField("category", e.target.value)}
-          >
-            <option value="">Select category</option>
-            {categoryOptions.map((category) => (
-              <option key={category} value={category}>
-                {category}
-              </option>
-            ))}
-          </select>
+            onChange={(value) => onChangeField("category", value)}
+            placeholder="Select category"
+            options={[
+              { value: "", label: "Select category" },
+              ...categoryOptions.map((category) => ({
+                value: category,
+                label: category,
+              })),
+            ]}
+          />
         </div>
         <div>
           <Input

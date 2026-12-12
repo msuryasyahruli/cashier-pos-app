@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+@keyframes select-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.select-menu-enter {
+  animation: select-menu-enter 140ms ease-out both;
+  transform-origin: top center;
+}
+
 @layer base {
   :root {
     /* Fresh Emerald Theme — Light Mode */

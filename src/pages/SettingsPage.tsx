@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Card, Button, Input, ConfirmationModal, ThemeControls } from "../components";
+import { Card, Button, Input, ConfirmationModal, ThemeControls, Select } from "../components";
 import {
   Save,
   Loader2,
@@ -423,17 +423,15 @@ export const SettingsPage: React.FC = () => {
               {/* Multi-store selector & Add Store button */}
               <div className="flex items-center gap-2">
                 {stores.length > 1 && (
-                  <select
+                  <Select
                     value={store.id}
-                    onChange={(e) => selectStore(e.target.value)}
-                    className="text-xs bg-surface border border-divider rounded-sm px-2.5 py-1 text-ink-primary outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring"
-                  >
-                    {stores.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.name} ({s.branch_code || "MAIN-01"})
-                      </option>
-                    ))}
-                  </select>
+                    onChange={selectStore}
+                    className="w-52"
+                    options={stores.map((s) => ({
+                      value: s.id,
+                      label: `${s.name} (${s.branch_code || "MAIN-01"})`,
+                    }))}
+                  />
                 )}
 
                 <Button
@@ -495,20 +493,17 @@ export const SettingsPage: React.FC = () => {
                 >
                   Active Store Currency
                 </label>
-                <select
+                <Select
                   id="store-currency-select"
                   value={currency}
-                  onChange={(e) =>
-                    handleCurrencyChange(e.target.value as CurrencyCode)
+                  onChange={(value) =>
+                    handleCurrencyChange(value as CurrencyCode)
                   }
-                  className="w-full rounded-sm border border-divider bg-surface px-3.5 py-2 text-sm text-ink-primary outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand-ring"
-                >
-                  {SUPPORTED_CURRENCIES.map((c) => (
-                    <option key={c.code} value={c.code}>
-                      {c.code} ({c.symbol}) - {c.name}
-                    </option>
-                  ))}
-                </select>
+                  options={SUPPORTED_CURRENCIES.map((c) => ({
+                    value: c.code,
+                    label: `${c.code} (${c.symbol}) - ${c.name}`,
+                  }))}
+                />
               </div>
 
               <Input
@@ -655,20 +650,17 @@ export const SettingsPage: React.FC = () => {
                 >
                   Store Currency
                 </label>
-                <select
+                <Select
                   id="new-store-currency-select"
                   value={newCurrency}
-                  onChange={(e) =>
-                    handleNewCurrencyChange(e.target.value as CurrencyCode)
+                  onChange={(value) =>
+                    handleNewCurrencyChange(value as CurrencyCode)
                   }
-                  className="w-full rounded-sm border border-divider bg-surface px-3.5 py-2 text-sm text-ink-primary outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand-ring"
-                >
-                  {SUPPORTED_CURRENCIES.map((c) => (
-                    <option key={c.code} value={c.code}>
-                      {c.code} ({c.symbol}) - {c.name}
-                    </option>
-                  ))}
-                </select>
+                  options={SUPPORTED_CURRENCIES.map((c) => ({
+                    value: c.code,
+                    label: `${c.code} (${c.symbol}) - ${c.name}`,
+                  }))}
+                />
               </div>
               <Input
                 label={
