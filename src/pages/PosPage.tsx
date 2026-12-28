@@ -14,6 +14,7 @@ import { saveTransactionToSupabase } from "../services/transactionStorage";
 import { useAuth } from "../context/AuthContext";
 import { useStore } from "../context/StoreContext";
 import { useCurrency } from "../hooks/useCurrency";
+import { isValidCashAmount } from "../utils/currency";
 import {
   fetchProductsByStore,
   mapInventoryToPosProducts,
@@ -37,8 +38,14 @@ export const PosPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const { currentStore } = useStore();
   const storeId = currentStore?.id ?? null;
-  const { currency, exchangeRate, format, fromDisplay, formatInput } =
-    useCurrency();
+  const {
+    currency,
+    currencyMeta,
+    exchangeRate,
+    format,
+    fromDisplay,
+    formatInput,
+  } = useCurrency();
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>(
     () => searchParams.get("q") || "",
@@ -160,9 +167,21 @@ export const PosPage: React.FC = () => {
 
     const cashAmountDisplay = parseFloat(cashTendered) || 0;
     const cashAmountIdr = fromDisplay(cashAmountDisplay);
-    const changeDue = Math.max(0, cashAmountIdr - summary.total);
-
-    if (paymentMethod === "cash" && cashAmountIdr + 0.01 < summary.total) {
+    const totalDisplay = parseFloat(formatInput(summary.total)) || 0;
+    const changeDue = fromDisplay(
+      Math.max(0, cashAmountDisplay - totalDisplay),
+    );
+    if (
+      paymentMethod === "cash" &&
+      !isValidCashAmount(cashTendered, currencyMeta.fractionDigits)
+    ) {
+      setErrorMessage("Invalid cash amount for the selected currency.");
+      return;
+    }
+    if (
+      paymentMethod === "cash" &&
+      (cashAmountDisplay <= 0 || cashAmountDisplay < totalDisplay)
+    ) {
       setErrorMessage("Cash received is less than total amount due.");
       return;
     }
@@ -468,7 +487,7 @@ export const PosPage: React.FC = () => {
               </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] xl:grid-cols-4 gap-3">
               {products.map((product) => {
                 const inCart = items.find((i) => i.product.id === product.id);
                 return (

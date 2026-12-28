@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   Card,
   Badge,
@@ -23,6 +23,10 @@ import {
   EMPTY_FORM,
   InventoryFormModal,
 } from "../components/inventory";
+import {
+  isValidInventoryPrice,
+  isValidInventoryQuantity,
+} from "../components/inventory/inventoryTypes";
 import { useStore } from "../context/StoreContext";
 import { useCurrency } from "../hooks/useCurrency";
 import {
@@ -44,6 +48,10 @@ export const InventoryPage: React.FC = () => {
   const storeId = currentStore?.id ?? null;
   const { format, fromDisplay, formatInput } = useCurrency();
   const [searchTerm, setSearchTerm] = useState<string>("");
+  const [stockFilter, setStockFilter] = useState<"all" | "in" | "out">("all");
+  const [sortBy, setSortBy] = useState<"name" | "stockAsc" | "stockDesc">(
+    "name",
+  );
   const [inventory, setInventory] = useState<InventoryItem[]>([]);
   const [totalCount, setTotalCount] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -167,7 +175,9 @@ export const InventoryPage: React.FC = () => {
   const [editProduct, setEditProduct] =
     useState<InventoryFormState>(EMPTY_FORM);
 
+  const inventoryRequest = useRef(0);
   const fetchInventory = useCallback(async () => {
+    const requestId = ++inventoryRequest.current;
     if (!storeId) {
       setInventory([]);
       setTotalCount(0);
@@ -180,7 +190,10 @@ export const InventoryPage: React.FC = () => {
       page: currentPage,
       pageSize,
       search: searchTerm,
+      stockFilter,
+      sortBy,
     });
+    if (requestId !== inventoryRequest.current) return;
 
     if (error) {
       console.error("Error fetching store products:", error);
@@ -189,7 +202,7 @@ export const InventoryPage: React.FC = () => {
       setTotalCount(count);
     }
     setLoading(false);
-  }, [storeId, currentPage, pageSize, searchTerm]);
+  }, [storeId, currentPage, pageSize, searchTerm, stockFilter, sortBy]);
 
   useEffect(() => {
     fetchInventory();
@@ -220,7 +233,9 @@ export const InventoryPage: React.FC = () => {
       !newProduct.sku ||
       !newProduct.name ||
       !newProduct.category ||
-      !newProduct.price
+      !isValidInventoryPrice(newProduct.price) ||
+      !isValidInventoryQuantity(newProduct.stock) ||
+      !isValidInventoryQuantity(newProduct.low_stock_threshold)
     ) {
       return;
     }
@@ -280,7 +295,9 @@ export const InventoryPage: React.FC = () => {
       !editProduct.sku ||
       !editProduct.name ||
       !editProduct.category ||
-      !editProduct.price
+      !isValidInventoryPrice(editProduct.price) ||
+      !isValidInventoryQuantity(editProduct.stock) ||
+      !isValidInventoryQuantity(editProduct.low_stock_threshold)
     ) {
       return;
     }
@@ -456,8 +473,8 @@ export const InventoryPage: React.FC = () => {
 
       {/* Table Card */}
       <Card className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-divider">
-          <div className="w-full sm:w-80">
+        <div className="grid grid-cols-1 gap-3 border-b border-divider pb-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,24rem)_minmax(10rem,13rem)_minmax(10rem,13rem)] lg:items-end">
+          <div className="w-full sm:col-span-2 lg:col-span-1">
             <Input
               placeholder={`Search in ${currentStore.name}...`}
               value={searchTerm}
@@ -465,9 +482,129 @@ export const InventoryPage: React.FC = () => {
               icon={<Search size={15} />}
             />
           </div>
+          <label className="block space-y-1">
+            <span className="block text-xs font-semibold text-ink-secondary">
+              Stock
+            </span>
+            <select
+              aria-label="Filter by stock"
+              value={stockFilter}
+              onChange={(e) => {
+                setStockFilter(e.target.value as typeof stockFilter);
+                setCurrentPage(1);
+              }}
+              className="w-full rounded-sm border border-divider bg-surface px-3.5 py-2.5 text-sm text-ink-primary"
+            >
+              <option value="all">All stock</option>
+              <option value="out">Out of stock</option>
+              <option value="in">In stock (including low stock)</option>
+            </select>
+          </label>
+          <label className="block space-y-1">
+            <span className="block text-xs font-semibold text-ink-secondary">
+              Sort
+            </span>
+            <select
+              aria-label="Sort inventory"
+              value={sortBy}
+              onChange={(e) => {
+                setSortBy(e.target.value as typeof sortBy);
+                setCurrentPage(1);
+              }}
+              className="w-full rounded-sm border border-divider bg-surface px-3.5 py-2.5 text-sm text-ink-primary"
+            >
+              <option value="name">Name A–Z</option>
+              <option value="stockAsc">Stock: low to high</option>
+              <option value="stockDesc">Stock: high to low</option>
+            </select>
+          </label>
         </div>
 
+        <div className="space-y-3 md:hidden">
+          {loading ? (
+            <p className="py-8 text-center text-sm text-ink-secondary">
+              Loading...
+            </p>
+          ) : inventory.length === 0 ? (
+            <p className="py-8 text-center text-sm text-ink-secondary">
+              No products found in {currentStore.name}
+            </p>
+          ) : (
+            inventory.map((item) => (
+              <article
+                key={item.id}
+                className="rounded-sm border border-divider bg-surface p-4 space-y-3"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-ink-primary break-words">
+                      {item.name}
+                    </p>
+                    <p className="text-xs font-mono text-ink-secondary break-all">
+                      {item.sku}
+                    </p>
+                  </div>
+                  <Badge
+                    variant={
+                      item.stock === 0
+                        ? "danger"
+                        : item.stock <= item.low_stock_threshold
+                          ? "warning"
+                          : "success"
+                    }
+                    size="sm"
+                  >
+                    {item.stock === 0
+                      ? "Out of Stock"
+                      : item.stock <= item.low_stock_threshold
+                        ? "Low Stock"
+                        : "Available"}
+                  </Badge>
+                </div>
+                <dl className="grid grid-cols-2 gap-3 text-sm">
+                  <div>
+                    <dt className="text-ink-secondary">Category</dt>
+                    <dd className="font-medium text-ink-primary break-words">
+                      {item.category}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-ink-secondary">Price</dt>
+                    <dd className="font-medium text-ink-primary">
+                      {format(item.price)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-ink-secondary">Stock Level</dt>
+                    <dd className="font-bold text-ink-primary">
+                      {item.stock} units
+                    </dd>
+                  </div>
+                </dl>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    icon={<Pencil size={15} />}
+                    onClick={() => openEditModal(item)}
+                  >
+                    Edit
+                  </Button>
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    icon={<Trash2 size={15} />}
+                    onClick={() => setDeleteProductId(item.id)}
+                  >
+                    Delete
+                  </Button>
+                </div>
+              </article>
+            ))
+          )}
+        </div>
         <Table
+          className="hidden md:block"
           data={inventory}
           columns={columns}
           loading={loading}

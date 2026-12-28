@@ -1,6 +1,10 @@
 import React from "react";
 import { Modal, Button, Input, Select } from "../";
 import { type InventoryFormState } from "./inventoryTypes";
+import {
+  isValidInventoryPrice,
+  isValidInventoryQuantity,
+} from "./inventoryTypes";
 import { useCurrency } from "../../hooks/useCurrency";
 
 interface InventoryFormModalProps {
@@ -35,7 +39,9 @@ export const InventoryFormModal: React.FC<InventoryFormModalProps> = ({
     !formData.sku ||
     !formData.name ||
     !formData.category ||
-    !formData.price;
+    !isValidInventoryPrice(formData.price) ||
+    !isValidInventoryQuantity(formData.stock) ||
+    !isValidInventoryQuantity(formData.low_stock_threshold);
 
   const enteredPriceNum = parseFloat(formData.price);
   const hasValidPrice = Number.isFinite(enteredPriceNum) && enteredPriceNum > 0;
@@ -61,7 +67,7 @@ export const InventoryFormModal: React.FC<InventoryFormModalProps> = ({
         className="space-y-4"
         onSubmit={(e) => {
           e.preventDefault();
-          onSubmit();
+          if (!isSubmitDisabled) onSubmit();
         }}
       >
         <div>
@@ -106,6 +112,11 @@ export const InventoryFormModal: React.FC<InventoryFormModalProps> = ({
             step={currencyMeta.fractionDigits === 0 ? "1" : "0.01"}
             value={formData.price}
             onChange={(e) => onChangeField("price", e.target.value)}
+            error={
+              formData.price !== "" && !isValidInventoryPrice(formData.price)
+                ? "Price must be non-negative."
+                : undefined
+            }
             helperText={
               currencyMeta.code !== "IDR" && hasValidPrice
                 ? `Saved in base IDR: Rp ${Math.round(convertedBaseIdr).toLocaleString("id-ID")} (1 ${currencyMeta.code} = Rp ${exchangeRate.toLocaleString("id-ID")}) • Display: ${format(convertedBaseIdr)}`
@@ -120,6 +131,13 @@ export const InventoryFormModal: React.FC<InventoryFormModalProps> = ({
             type="number"
             value={formData.stock}
             onChange={(e) => onChangeField("stock", e.target.value)}
+            error={
+              !isValidInventoryQuantity(formData.stock)
+                ? "Stock must be a non-negative whole number."
+                : undefined
+            }
+            min="0"
+            step="1"
           />
         </div>
         <div>
@@ -131,6 +149,13 @@ export const InventoryFormModal: React.FC<InventoryFormModalProps> = ({
             onChange={(e) =>
               onChangeField("low_stock_threshold", e.target.value)
             }
+            error={
+              !isValidInventoryQuantity(formData.low_stock_threshold)
+                ? "Threshold must be a non-negative whole number."
+                : undefined
+            }
+            min="0"
+            step="1"
           />
         </div>
         <div>

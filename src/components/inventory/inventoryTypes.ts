@@ -28,3 +28,8 @@ export const EMPTY_FORM: InventoryFormState = {
   low_stock_threshold: "",
   barcode: "",
 };
+
+export const isValidInventoryPrice = (value: string) =>
+  value.trim() !== "" && Number.isFinite(Number(value)) && Number(value) >= 0;
+export const isValidInventoryQuantity = (value: string) =>
+  value === "" || (/^\d+$/.test(value) && Number.isSafeInteger(Number(value)));

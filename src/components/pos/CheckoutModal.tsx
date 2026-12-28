@@ -18,6 +18,7 @@ import {
   formatCurrency,
   getExchangeRate,
   getQuickCashAmounts,
+  isValidCashAmount,
 } from "../../utils/currency";
 
 interface CheckoutModalProps {
@@ -67,7 +68,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     exchangeRates,
     format,
     formatDisplay,
-    toDisplay,
+    formatInput,
   } = useCurrency();
 
   const receiptCurrency = completedOrder?.currency || currency;
@@ -80,12 +81,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       [receiptCurrency]: receiptRate,
     });
 
-  const totalDisplay = toDisplay(summary.total);
+  const totalDisplay = parseFloat(formatInput(summary.total)) || 0;
   const cashAmountDisplay = parseFloat(cashTendered) || 0;
   const changeDueDisplay = Math.max(0, cashAmountDisplay - totalDisplay);
+  const isCashInvalid = !isValidCashAmount(
+    cashTendered,
+    currencyMeta.fractionDigits,
+  );
   const isCashInsufficient =
     paymentMethod === "cash" &&
-    (cashAmountDisplay <= 0 || cashAmountDisplay + 0.0001 < totalDisplay);
+    (isCashInvalid ||
+      cashAmountDisplay <= 0 ||
+      cashAmountDisplay < totalDisplay);
 
   const quickCashValues = getQuickCashAmounts(totalDisplay, currency);
 
@@ -221,17 +228,23 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <div className="pt-2 border-t border-dashed border-divider space-y-1 text-ink-secondary">
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <span className="text-ink-primary">{formatReceipt(completedOrder.summary.subtotal)}</span>
+                <span className="text-ink-primary">
+                  {formatReceipt(completedOrder.summary.subtotal)}
+                </span>
               </div>
               {completedOrder.summary.discountAmount > 0 && (
                 <div className="flex justify-between text-status-infoText">
                   <span>Discount</span>
-                  <span>-{formatReceipt(completedOrder.summary.discountAmount)}</span>
+                  <span>
+                    -{formatReceipt(completedOrder.summary.discountAmount)}
+                  </span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span>Tax ({completedOrder.summary.taxRate * 100}%)</span>
-                <span className="text-ink-primary">{formatReceipt(completedOrder.summary.taxAmount)}</span>
+                <span className="text-ink-primary">
+                  {formatReceipt(completedOrder.summary.taxAmount)}
+                </span>
               </div>
               <div className="flex justify-between font-bold text-ink-primary text-sm pt-1 border-t border-divider font-sans">
                 <span>Total Paid</span>
@@ -244,11 +257,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <>
                   <div className="flex justify-between text-ink-secondary pt-1">
                     <span>Cash Tendered</span>
-                    <span>{formatReceipt(completedOrder.cashReceived || 0)}</span>
+                    <span>
+                      {formatReceipt(completedOrder.cashReceived || 0)}
+                    </span>
                   </div>
                   <div className="flex justify-between font-bold text-status-successText">
                     <span>Change Due</span>
-                    <span>{formatReceipt(completedOrder.changeAmount || 0)}</span>
+                    <span>
+                      {formatReceipt(completedOrder.changeAmount || 0)}
+                    </span>
                   </div>
                 </>
               )}
@@ -264,7 +281,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         <div className="space-y-4">
           {errorMessage && (
             <div className="p-3 bg-status-dangerBg border border-status-dangerText/20 text-status-dangerText rounded-sm text-xs flex items-center gap-2">
-              <AlertCircle size={16} className="shrink-0 text-status-dangerText" />
+              <AlertCircle
+                size={16}
+                className="shrink-0 text-status-dangerText"
+              />
               <span>{errorMessage}</span>
             </div>
           )}
@@ -339,12 +359,16 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 {cashAmountDisplay > 0 && (
                   <span
                     className={`text-xs font-bold ${
-                      !isCashInsufficient ? "text-status-successText" : "text-status-dangerText"
+                      !isCashInsufficient
+                        ? "text-status-successText"
+                        : "text-status-dangerText"
                     }`}
                   >
-                    {!isCashInsufficient
-                      ? `Change: ${formatDisplay(changeDueDisplay)}`
-                      : `Short: ${formatDisplay(totalDisplay - cashAmountDisplay)}`}
+                    {isCashInvalid
+                      ? "Invalid amount"
+                      : !isCashInsufficient
+                        ? `Change: ${formatDisplay(changeDueDisplay)}`
+                        : `Short: ${formatDisplay(totalDisplay - cashAmountDisplay)}`}
                   </span>
                 )}
               </div>

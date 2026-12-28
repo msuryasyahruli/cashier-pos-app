@@ -34,12 +34,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           : ""
       }`}
     >
-      {inCartQuantity > 0 && (
-        <div className="absolute top-2.5 right-2.5 bg-brand text-ink-onPrimary text-[11px] font-bold px-2 py-0.5 rounded-sm z-10 flex items-center gap-1 shadow-sm">
-          <Check size={12} /> {inCartQuantity}
-        </div>
-      )}
-
       <div>
         <div className="flex items-start justify-between gap-1.5 mb-2 flex-wrap">
           <Badge variant="neutral" size="sm" className="text-[10px]">
@@ -57,6 +51,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <Badge variant="success" size="sm" className="text-[10px]">
               Stock: {product.stock}
             </Badge>
+          )}
+          {inCartQuantity > 0 && (
+            <div className="bg-brand text-ink-onPrimary text-[11px] font-bold px-2 py-0.5 rounded-sm z-10 flex items-center gap-1 shadow-sm">
+              <Check size={12} /> {inCartQuantity}
+            </div>
           )}
         </div>
 

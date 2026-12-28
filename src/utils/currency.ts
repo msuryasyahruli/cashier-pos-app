@@ -218,8 +218,9 @@ export const getQuickCashAmounts = (
   const factor = Math.pow(10, meta.fractionDigits);
   const exactTotal = Math.max(
     0,
-    Math.round((Number.isFinite(totalDisplayAmount) ? totalDisplayAmount : 0) * factor) /
-      factor,
+    Math.round(
+      (Number.isFinite(totalDisplayAmount) ? totalDisplayAmount : 0) * factor,
+    ) / factor,
   );
 
   const candidates: number[] = [exactTotal];
@@ -241,3 +242,10 @@ export const getQuickCashAmounts = (
     .slice(0, 6);
 };
 
+export const isValidCashAmount = (
+  value: string,
+  fractionDigits: number,
+): boolean =>
+  /^\d+(\.\d+)?$/.test(value) &&
+  (value.split(".")[1]?.length ?? 0) <= fractionDigits &&
+  Number.isFinite(Number(value));

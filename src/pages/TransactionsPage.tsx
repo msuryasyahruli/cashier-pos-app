@@ -362,12 +362,14 @@ export const TransactionsPage: React.FC = () => {
 
         <div className="flex flex-col sm:flex-row sm:items-end gap-2">
           <Input
+            label="CSV export date"
             type="date"
             value={exportDate}
             onChange={(e) => setExportDate(e.target.value)}
             className="min-w-40"
           />
           <Button
+            className="whitespace-nowrap shrink-0"
             variant="outline"
             size="sm"
             onClick={handleExport}

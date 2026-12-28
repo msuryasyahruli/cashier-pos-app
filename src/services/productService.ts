@@ -26,7 +26,10 @@ export const checkStoreIdSupport = async (): Promise<boolean> => {
       .select("id, store_id")
       .limit(1);
 
-    if (error && (error.code === "42703" || error.message?.includes("store_id"))) {
+    if (
+      error &&
+      (error.code === "42703" || error.message?.includes("store_id"))
+    ) {
       isStoreIdColumnSupported = false;
       return false;
     }
@@ -44,6 +47,8 @@ export interface FetchProductsOptions {
   pageSize?: number;
   search?: string;
   category?: string;
+  stockFilter?: "all" | "in" | "out";
+  sortBy?: "name" | "stockAsc" | "stockDesc";
 }
 
 export interface FetchProductsResult {
@@ -74,18 +79,34 @@ export const fetchProductsByStore = async (
   if (options.category && options.category !== "All") {
     query = query.eq("category", options.category);
   }
+  if (options.stockFilter === "out") query = query.eq("stock", 0);
+  if (options.stockFilter === "in") query = query.gt("stock", 0);
 
   const sanitizedSearch = options.search
     ? sanitizePostgrestSearch(options.search)
     : "";
   if (sanitizedSearch) {
     const term = `%${sanitizedSearch}%`;
+    const barcode = sanitizedSearch.replace(/^0+/, "") || "0";
+    const validBarcode =
+      /^\d+$/.test(sanitizedSearch) &&
+      (barcode.length < 19 ||
+        (barcode.length === 19 && barcode <= "9223372036854775807"));
     query = query.or(
-      `name.ilike.${term},sku.ilike.${term},category.ilike.${term}`,
+      "name.ilike." +
+        term +
+        ",sku.ilike." +
+        term +
+        ",category.ilike." +
+        term +
+        (validBarcode ? ",barcode.eq." + barcode : ""),
     );
   }
 
+  if (options.sortBy === "stockAsc" || options.sortBy === "stockDesc")
+    query = query.order("stock", { ascending: options.sortBy === "stockAsc" });
   query = query.order("name", { ascending: true });
+  query = query.order("id", { ascending: true });
 
   if (options.page && options.pageSize) {
     const from = (options.page - 1) * options.pageSize;
@@ -112,7 +133,11 @@ export const fetchProductsByStore = async (
 
 export const fetchStoreMetrics = async (
   storeId: string,
-): Promise<{ totalSkus: number; lowStockCount: number; totalUnits: number }> => {
+): Promise<{
+  totalSkus: number;
+  lowStockCount: number;
+  totalUnits: number;
+}> => {
   if (!storeId || isLocalStoreId(storeId)) {
     return { totalSkus: 0, lowStockCount: 0, totalUnits: 0 };
   }
@@ -192,7 +217,12 @@ export const addProductToStore = async (
     return { data: data as InventoryItem, error: null };
   }
 
-  if (error && (error.code === "42703" || error.code === "PGRST204" || error.message?.includes("store_id"))) {
+  if (
+    error &&
+    (error.code === "42703" ||
+      error.code === "PGRST204" ||
+      error.message?.includes("store_id"))
+  ) {
     isStoreIdColumnSupported = false;
     return { data: null, error: storeMigrationError };
   }
@@ -297,7 +327,9 @@ export const adjustProductStock = async (
   return { error: updateError };
 };
 
-export const mapInventoryToPosProducts = (items: InventoryItem[]): Product[] => {
+export const mapInventoryToPosProducts = (
+  items: InventoryItem[],
+): Product[] => {
   return items.map((item) => ({
     id: item.id,
     sku: item.sku,
@@ -309,4 +341,3 @@ export const mapInventoryToPosProducts = (items: InventoryItem[]): Product[] => 
     barcode: item.barcode ?? undefined,
   }));
 };
-

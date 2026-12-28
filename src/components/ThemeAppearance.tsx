@@ -3,12 +3,15 @@ import { Check, Palette } from "lucide-react";
 import { PALETTES, normalizeHex, type PaletteId } from "../theme/brand";
 import { useTheme } from "../context/ThemeContext";
 
-const SWATCHES: { id: Exclude<PaletteId, "custom">; name: string; accent: string }[] =
-  PALETTES.map((palette) => ({
-    id: palette.id,
-    name: palette.name,
-    accent: palette.accent,
-  }));
+const SWATCHES: {
+  id: Exclude<PaletteId, "custom">;
+  name: string;
+  accent: string;
+}[] = PALETTES.map((palette) => ({
+  id: palette.id,
+  name: palette.name,
+  accent: palette.accent,
+}));
 
 interface ThemeControlsProps {
   compact?: boolean;
@@ -160,7 +163,7 @@ export const ThemePaletteMenu: React.FC = () => {
       : (PALETTES.find((palette) => palette.id === paletteId)?.name ?? "Green");
 
   return (
-    <div className="relative" ref={rootRef}>
+    <div className="sm:relative" ref={rootRef}>
       <button
         type="button"
         aria-haspopup="dialog"
@@ -181,7 +184,7 @@ export const ThemePaletteMenu: React.FC = () => {
         <div
           role="dialog"
           aria-label="Accent color"
-          className="absolute right-0 z-50 mt-1.5 w-72 rounded-sm border border-divider bg-surface p-3 shadow-xl"
+          className="absolute right-4 top-full z-50 mt-1.5 w-72 max-w-[calc(100vw-2rem)] sm:right-0 rounded-sm border border-divider bg-surface p-3 shadow-xl"
         >
           <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-ink-secondary">
             Accent color
